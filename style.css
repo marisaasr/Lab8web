@@ -1,0 +1,153 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 30px;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+/* HEADING */
+h1 {
+    color: #142d4e;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* LINK */
+a {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* TOMBOL TAMBAH */
+.main > a {
+    display: inline-block;
+    background: #142d4e;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+.main > a:hover {
+    background: #244a75;
+    text-decoration: none;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #142d4e;
+    color: white;
+    padding: 14px;
+    text-align: center;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+/* IMAGE */
+td img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+/* FORM */
+form {
+    max-width: 600px;
+}
+
+.input {
+    margin-bottom: 18px;
+}
+
+.input label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.input input,
+.input select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.input input:focus,
+.input select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* BUTTON */
+button,
+.submit input {
+    background: #142d4e;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover,
+.submit input:hover {
+    background: #244a75;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 700px;
+    }
+}
