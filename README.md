@@ -1,6 +1,5 @@
-# PRAKTIKUM 8 – INTEGRASI PHP DENGAN DATABASE MYSQL
-
-**Aplikasi Pengelolaan Data Barang Berbasis Web**
+# PRAKTIKUM 9 – PHP MODULAR
+## Modularisasi Program, Function, Template, dan Routing
 
 ---
 
@@ -12,402 +11,973 @@
 | Program Studi | Teknik Informatika |
 | Perguruan Tinggi | Universitas Pelita Bangsa |
 | Mata Kuliah | Pemrograman Web |
-| Praktikum | Praktikum 8 |
-| Repository | Lab8Web |
+| Praktikum | Praktikum 9 |
+| Nama Project | Lab9Web_CRUD |
 | Bahasa Pemrograman | PHP |
 | Database | MySQL |
+| Tools | XAMPP, VS Code, phpMyAdmin |
 
 ---
 
-## 2. DESKRIPSI PROJECT
+## 2. DESKRIPSI PRAKTIKUM
 
-Project ini merupakan implementasi praktikum pengembangan aplikasi web menggunakan bahasa pemrograman PHP yang terintegrasi dengan sistem manajemen basis data MySQL.
+Praktikum 9 membahas konsep PHP Modular, yaitu teknik pengembangan aplikasi dengan membagi program menjadi beberapa file atau modul berdasarkan fungsi dan tanggung jawab masing-masing.
 
-Aplikasi yang dikembangkan adalah **Sistem Pengelolaan Data Barang**, yaitu aplikasi sederhana berbasis web yang digunakan untuk menyimpan, menampilkan, menambahkan, memperbarui, dan menghapus informasi barang.
+Pada praktikum sebelumnya, aplikasi pengelolaan data barang telah dibuat menggunakan PHP dan MySQL dengan fitur CRUD (Create, Read, Update, Delete). Pada praktikum ini, aplikasi tersebut dikembangkan kembali menggunakan struktur yang lebih terorganisir melalui modularisasi.
 
-Aplikasi ini menerapkan konsep CRUD (Create, Read, Update, Delete) sebagai dasar pengelolaan data pada sebuah sistem informasi.
+Modularisasi dilakukan dengan memisahkan konfigurasi database, tampilan halaman, modul pengelolaan data, dan routing aplikasi. Dengan demikian, kode program tidak lagi terkumpul dalam satu file besar, melainkan dibagi menjadi beberapa bagian yang lebih mudah dipahami, dikelola, dan dikembangkan.
 
-Melalui aplikasi ini, pengguna dapat melakukan pengelolaan data barang secara terstruktur melalui antarmuka web yang terhubung langsung dengan database MySQL.
-
-Project ini juga menerapkan penggunaan koneksi database menggunakan MySQLi, query SQL, prepared statement, serta pengelolaan file gambar produk.
+Project ini menggunakan sistem routing melalui file `index.php` dengan parameter URL `page` untuk menentukan halaman yang akan ditampilkan. Selain itu, aplikasi menggunakan template header dan footer yang dapat digunakan secara bersama oleh berbagai halaman.
 
 ---
 
 ## 3. TUJUAN PRAKTIKUM
 
-Tujuan dari pelaksanaan praktikum ini adalah:
+Tujuan pelaksanaan Praktikum 9 adalah:
 
-1. Memahami konsep integrasi antara aplikasi web dengan basis data.
-2. Memahami fungsi PHP dalam menghubungkan aplikasi dengan database MySQL.
-3. Mempelajari penggunaan perintah SQL untuk mengelola data.
-4. Memahami penerapan operasi CRUD dalam pengembangan aplikasi web.
-5. Mempelajari penggunaan primary key sebagai identitas unik setiap data.
-6. Memahami penggunaan prepared statement untuk membantu mencegah SQL Injection.
-7. Mempelajari proses pengunggahan dan penampilan gambar pada aplikasi web.
-8. Mengembangkan aplikasi pengelolaan data sederhana yang dapat dijalankan melalui server lokal.
+1. Memahami pengertian dan konsep modularisasi program.
+2. Mengetahui manfaat modularisasi dalam pengembangan aplikasi.
+3. Membedakan penggunaan `include`, `require`, `include_once`, dan `require_once`.
+4. Membuat template halaman web yang dapat digunakan secara bersama.
+5. Memahami penggunaan function PHP dengan parameter dan nilai kembalian.
+6. Menyusun struktur direktori aplikasi PHP secara modular.
+7. Menerapkan routing menggunakan parameter URL.
+8. Memahami penggunaan whitelist pada router.
+9. Mengintegrasikan modularisasi dengan aplikasi CRUD dari praktikum sebelumnya.
+10. Mengembangkan aplikasi agar lebih terstruktur, mudah diperbaiki, dan mudah dikembangkan.
 
 ---
 
-## 4. TEKNOLOGI DAN TOOLS
+## 4. PERANGKAT DAN TEKNOLOGI YANG DIGUNAKAN
 
-Berikut teknologi dan perangkat lunak yang digunakan:
-
-| Teknologi | Fungsi |
+| Perangkat/Teknologi | Fungsi |
 |---|---|
-| PHP | Bahasa pemrograman untuk mengembangkan backend aplikasi. |
-| MySQL | Sistem basis data untuk menyimpan informasi barang. |
-| MySQLi | Ekstensi PHP untuk berkomunikasi dengan MySQL. |
-| HTML | Membentuk struktur halaman web. |
-| CSS | Mengatur tampilan dan tata letak aplikasi. |
-| XAMPP | Menyediakan server lokal Apache dan MySQL. |
-| phpMyAdmin | Mengelola database melalui antarmuka web. |
-| Visual Studio Code | Editor untuk menulis dan mengelola kode program. |
-| Git | Mengelola perubahan kode program. |
-| GitHub | Menyimpan dan mendokumentasikan repository project. |
+| PHP | Bahasa pemrograman untuk mengembangkan aplikasi backend |
+| MySQL | Sistem database untuk menyimpan data barang |
+| MySQLi | Menghubungkan PHP dengan database MySQL |
+| HTML | Membentuk struktur halaman web |
+| CSS | Mengatur desain dan tampilan aplikasi |
+| XAMPP | Menyediakan server lokal Apache dan MySQL |
+| phpMyAdmin | Mengelola database melalui browser |
+| Visual Studio Code | Editor untuk menulis dan mengelola kode |
+| Git | Mengelola versi dan perubahan kode |
+| GitHub | Menyimpan repository project |
 
 ---
 
-## 5. GAMBARAN UMUM SISTEM
+## 5. PENGERTIAN MODULARISASI
 
-Aplikasi memiliki fungsi utama untuk mengelola informasi barang yang tersimpan di dalam database.
+Modularisasi adalah teknik membagi program menjadi bagian-bagian yang lebih kecil berdasarkan fungsi atau tanggung jawab tertentu.
 
-Setiap data barang memiliki informasi sebagai berikut:
+Setiap modul memiliki tugas yang spesifik sehingga program menjadi lebih terstruktur. Modul dapat digunakan kembali oleh bagian aplikasi lain tanpa harus menulis ulang kode yang sama.
 
-- ID Barang: Identitas unik setiap barang.
-- Nama Barang: Nama produk yang disimpan.
-- Kategori: Jenis atau kelompok barang.
-- Gambar: File gambar yang merepresentasikan produk.
-- Harga Beli: Harga pembelian barang.
-- Harga Jual: Harga penjualan barang.
-- Stok: Jumlah persediaan barang.
+Contoh penerapan modularisasi dalam aplikasi web:
 
-Alur kerja sistem:
+- File koneksi database
+- File header
+- File footer
+- File dashboard
+- File daftar data
+- File tambah data
+- File edit data
+- File hapus data
+- File helper atau fungsi umum
 
-1. Pengguna membuka aplikasi melalui browser.
-2. PHP menjalankan file koneksi untuk menghubungkan aplikasi dengan database MySQL.
-3. Aplikasi menjalankan query SQL sesuai dengan aktivitas pengguna.
-4. Database memproses permintaan tersebut.
-5. Hasil pemrosesan ditampilkan kembali melalui halaman web.
+### Manfaat Modularisasi
 
----
+1. **Kode lebih terstruktur**
 
-## 6. PERANCANGAN DATABASE
+   Setiap file memiliki fungsi dan tanggung jawab yang jelas sehingga lebih mudah dipahami.
 
-Database yang digunakan dalam project ini memiliki konfigurasi berikut:
+2. **Mengurangi pengulangan kode**
 
-| Komponen | Nilai |
-|---|---|
-| Nama Database | latihan1 |
-| Nama Tabel | data_barang |
-| Primary Key | id_barang |
-| Storage | MySQL |
+   Bagian program yang digunakan berulang dapat disimpan dalam satu file dan dipanggil kembali.
 
-### 6.1 Struktur Tabel data_barang
+3. **Mempermudah pemeliharaan**
 
-| No. | Nama Kolom | Tipe Data | Keterangan |
-|---|---|---|---|
-| 1 | id_barang | INT(10) | Primary Key, Auto Increment |
-| 2 | kategori | VARCHAR(30) | Kategori barang |
-| 3 | nama | VARCHAR(30) | Nama barang |
-| 4 | gambar | VARCHAR(100) | Nama atau lokasi file gambar |
-| 5 | harga_beli | DECIMAL(10,0) | Harga pembelian |
-| 6 | harga_jual | DECIMAL(10,0) | Harga penjualan |
-| 7 | stok | INT(4) | Jumlah persediaan |
+   Jika terjadi kesalahan pada bagian tertentu, pengembang dapat mencari dan memperbaiki file yang berkaitan dengan bagian tersebut.
 
-### 6.2 Pembuatan Database
+4. **Mempermudah pengembangan**
 
-Database dibuat melalui phpMyAdmin dengan perintah SQL berikut:
+   Penambahan fitur dapat dilakukan tanpa harus mengubah seluruh program.
 
-```sql
-CREATE DATABASE latihan1;
+5. **Mempermudah kerja sama**
 
-USE latihan1;
+   Struktur program yang terorganisir memungkinkan beberapa pengembang mengerjakan bagian yang berbeda.
 
-CREATE TABLE data_barang (
-    id_barang INT(10) AUTO_INCREMENT PRIMARY KEY,
-    kategori VARCHAR(30),
-    nama VARCHAR(30),
-    gambar VARCHAR(100),
-    harga_beli DECIMAL(10,0),
-    harga_jual DECIMAL(10,0),
-    stok INT(4)
-);
-```
+6. **Meningkatkan keterbacaan program**
 
-### 6.3 Fungsi Primary Key
-
-Kolom `id_barang` digunakan sebagai primary key untuk memberikan identitas unik pada setiap record.
-
-Dengan menggunakan AUTO_INCREMENT, nilai ID akan bertambah secara otomatis ketika data barang baru ditambahkan.
+   Program lebih mudah dibaca karena kode tidak terkumpul dalam satu file yang terlalu panjang.
 
 ---
 
-## 7. IMPLEMENTASI FITUR CRUD
+## 6. PERBEDAAN INCLUDE DAN REQUIRE
 
-Aplikasi menerapkan empat operasi utama dalam pengelolaan database.
+PHP menyediakan beberapa perintah untuk memanggil atau memasukkan file PHP lain ke dalam program.
 
-### 7.1 CREATE – Menambahkan Data Barang
+### 6.1 Include
 
-Create merupakan operasi yang digunakan untuk memasukkan data baru ke dalam tabel database.
+`include` digunakan untuk memasukkan file lain ke dalam program.
 
-Pada aplikasi ini, fitur Create tersedia melalui tombol **Tambah Barang**.
+Jika file yang dipanggil tidak ditemukan, PHP akan memberikan warning, tetapi program masih dapat melanjutkan eksekusi.
 
-Informasi yang dapat dimasukkan meliputi:
-- Nama barang.
-- Kategori.
-- Harga jual.
-- Harga beli.
-- Stok.
-- Gambar produk.
+Contoh:
 
-Proses penambahan data dilakukan menggunakan perintah SQL:
-
-```sql
-INSERT INTO data_barang
-(nama, kategori, harga_jual, harga_beli, stok, gambar)
-VALUES (?, ?, ?, ?, ?, ?);
+```php
+include 'header.php';
 ```
 
-Aplikasi menggunakan prepared statement untuk mengikat nilai parameter sebelum query dijalankan.
+### 6.2 Require
 
-### 7.2 READ – Menampilkan Data Barang
+`require` digunakan untuk memasukkan file yang dianggap penting bagi jalannya aplikasi.
 
-Read merupakan operasi untuk mengambil dan menampilkan data yang tersimpan di database.
+Jika file yang dipanggil tidak ditemukan, PHP akan menghasilkan error fatal dan menghentikan eksekusi program.
 
-Pada aplikasi ini, seluruh data barang ditampilkan dalam bentuk tabel yang berisi:
-- Gambar produk.
-- Nama barang.
-- Kategori.
-- Harga jual.
-- Harga beli.
-- Stok.
-- Aksi pengelolaan data.
+Contoh:
 
-Proses pengambilan data menggunakan query:
-
-```sql
-SELECT * FROM data_barang;
+```php
+require 'koneksi.php';
 ```
 
-Hasil query kemudian diproses menggunakan PHP dan ditampilkan dalam tabel HTML.
+### 6.3 Include Once
 
-### 7.3 UPDATE – Mengubah Data Barang
+`include_once` memiliki fungsi seperti `include`, tetapi memastikan file hanya dimuat satu kali selama proses eksekusi.
 
-Update merupakan operasi yang digunakan untuk memperbarui informasi pada data yang sudah tersimpan.
+Contoh:
 
-Pengguna dapat memilih tombol **Ubah** pada barang yang ingin diperbarui.
-
-Sistem akan mengambil data berdasarkan ID barang, kemudian menampilkan formulir edit yang telah terisi dengan informasi sebelumnya.
-
-Perintah SQL yang digunakan:
-
-```sql
-UPDATE data_barang
-SET nama = ?,
-    kategori = ?,
-    harga_jual = ?,
-    harga_beli = ?,
-    stok = ?
-WHERE id_barang = ?;
+```php
+include_once 'header.php';
 ```
 
-Klausa WHERE digunakan untuk memastikan bahwa hanya record dengan ID yang dipilih yang akan diperbarui.
+### 6.4 Require Once
 
-### 7.4 DELETE – Menghapus Data Barang
+`require_once` memiliki fungsi seperti `require`, tetapi file hanya dimuat satu kali.
 
-Delete merupakan operasi untuk menghapus data tertentu dari database.
+Contoh:
 
-Pengguna dapat memilih tombol **Hapus** pada data barang yang ingin dihapus.
-
-Sebelum proses penghapusan dilakukan, aplikasi menampilkan konfirmasi menggunakan JavaScript `confirm()`.
-
-Jika pengguna menyetujui penghapusan, PHP akan menjalankan query:
-
-```sql
-DELETE FROM data_barang
-WHERE id_barang = ?;
+```php
+require_once 'config/koneksi.php';
 ```
 
-Klausa WHERE memastikan bahwa penghapusan hanya dilakukan pada barang dengan ID yang dipilih.
+Perintah ini cocok digunakan pada file konfigurasi atau file yang berisi deklarasi fungsi agar tidak terjadi pemanggilan berulang.
+
+### Perbandingan
+
+| Perintah | Jika file tidak ditemukan | Pemanggilan berulang |
+|---|---|---|
+| include | Warning, program tetap berjalan | Dapat dimuat berulang |
+| require | Fatal error, program berhenti | Dapat dimuat berulang |
+| include_once | Warning, program tetap berjalan | Hanya dimuat satu kali |
+| require_once | Fatal error, program berhenti | Hanya dimuat satu kali |
 
 ---
 
-## 8. KEAMANAN DAN PENGELOLAAN DATA
+## 7. STRUKTUR DIREKTORI PROJECT
 
-Dalam pengembangan aplikasi ini terdapat beberapa mekanisme yang diterapkan untuk membantu menjaga keamanan dan konsistensi data.
-
-### 8.1 Prepared Statement
-
-Prepared statement digunakan pada proses penambahan, perubahan, dan penghapusan data untuk memisahkan struktur query SQL dari nilai parameter yang diberikan pengguna.
-
-Teknik ini membantu mengurangi risiko SQL Injection.
-
-### 8.2 Validasi Input
-
-Formulir menggunakan atribut HTML seperti `required` dan `type="number"` untuk membantu membatasi input yang dimasukkan pengguna.
-
-### 8.3 HTML Special Characters
-
-Fungsi `htmlspecialchars()` digunakan ketika menampilkan beberapa data teks dari database agar karakter khusus HTML tidak langsung ditafsirkan sebagai markup atau script.
-
-### 8.4 Pengelolaan Gambar
-
-File gambar disimpan dalam folder `gambar/`, sedangkan lokasi file disimpan pada kolom `gambar` di database.
-
----
-
-## 9. STRUKTUR FOLDER PROJECT
-
-Berikut susunan direktori aplikasi:
+Struktur project yang digunakan:
 
 ```text
-lab8_php_database/
+Lab9Web_CRUD/
+│
+├── config/
+│   └── koneksi.php
+│
+├── views/
+│   ├── header.php
+│   ├── footer.php
+│   ├── dashboard.php
+│   └── 404.php
+│
+├── modules/
+│   └── user/
+│       ├── list.php
+│       ├── add.php
+│       ├── edit.php
+│       └── delete.php
+│
+├── helpers/
 │
 ├── gambar/
-│   ├── hp_oppo.png
-│   ├── hp_xiaomi.png
-│   ├── iphone13.png
-│   └── samsung_s25.png
 │
 ├── screenshots/
-│   ├── (1).png
-│   ├── (2).png
-│   ├── (3).png
-│   ├── (4).png
-│   ├── (5).png
-│   ├── (6).png
-│   ├── (7).png
-│   └── (8).png
 │
-├── koneksi.php
 ├── index.php
-├── tambah.php
-├── ubah.php
-├── hapus.php
 ├── style.css
 └── README.md
 ```
 
-### Penjelasan File
+### Penjelasan Struktur Folder
+
+#### config/
+
+Folder untuk menyimpan konfigurasi aplikasi.
+
+File:
+
+```text
+config/koneksi.php
+```
+
+Berfungsi menghubungkan aplikasi PHP dengan database MySQL.
+
+#### views/
+
+Folder untuk menyimpan file tampilan.
+
+File yang digunakan:
+
+- `header.php` – bagian awal halaman dan header.
+- `footer.php` – bagian footer dan penutup HTML.
+- `dashboard.php` – halaman dashboard.
+- `404.php` – halaman ketika route tidak ditemukan.
+
+#### modules/
+
+Folder untuk menyimpan modul berdasarkan fungsi aplikasi.
+
+#### modules/user/
+
+Folder untuk menyimpan modul pengelolaan data barang.
 
 | File | Fungsi |
 |---|---|
-| koneksi.php | Mengatur koneksi PHP dengan database MySQL. |
-| index.php | Menampilkan daftar data barang. |
-| tambah.php | Menambahkan data barang baru. |
-| ubah.php | Memperbarui data barang. |
-| hapus.php | Menghapus data barang. |
-| style.css | Mengatur desain dan tampilan aplikasi. |
-| gambar/ | Menyimpan file gambar produk. |
-| screenshots/ | Menyimpan dokumentasi hasil praktikum. |
-| README.md | Dokumentasi project. |
+| list.php | Menampilkan daftar barang |
+| add.php | Menambahkan barang |
+| edit.php | Mengubah barang |
+| delete.php | Menghapus barang |
+
+#### helpers/
+
+Folder yang disiapkan untuk menyimpan function atau fungsi bantuan yang dapat digunakan kembali.
+
+Pada project ini, folder helpers masih disiapkan untuk pengembangan fungsi umum selanjutnya.
+
+#### gambar/
+
+Folder untuk menyimpan file gambar barang.
+
+#### screenshots/
+
+Folder untuk menyimpan dokumentasi berupa screenshot hasil praktikum.
+
+#### index.php
+
+File utama yang berfungsi sebagai router untuk menentukan halaman yang akan ditampilkan.
+
+#### style.css
+
+File yang mengatur tampilan aplikasi menggunakan CSS.
 
 ---
 
-## 10. CARA INSTALASI DAN MENJALANKAN APLIKASI
+## 8. IMPLEMENTASI MODULARISASI
 
-Untuk menjalankan aplikasi pada komputer lokal, ikuti langkah berikut.
+### 8.1 Modularisasi Koneksi Database
 
-### Persyaratan
-
-- XAMPP telah terinstal.
-- PHP dan MySQL tersedia.
-- Browser web.
-- Visual Studio Code (opsional untuk mengedit kode).
-
-### Langkah 1 – Menyiapkan Project
-
-Salin folder `lab8_php_database` ke direktori:
+Koneksi database dipisahkan ke dalam file:
 
 ```text
-C:\xampp\htdocs\
+config/koneksi.php
 ```
 
-### Langkah 2 – Menjalankan XAMPP
-
-Buka XAMPP Control Panel, kemudian aktifkan:
-
-- Apache
-- MySQL
-
-### Langkah 3 – Membuat Database
-
-1. Buka browser.
-2. Akses `http://localhost/phpmyadmin/`.
-3. Buat database bernama `latihan1`.
-4. Buat tabel `data_barang` sesuai struktur database.
-5. Masukkan data awal jika diperlukan.
-
-### Langkah 4 – Mengatur Koneksi
-
-Pastikan konfigurasi pada `koneksi.php` sesuai dengan database lokal:
+Isi file koneksi:
 
 ```php
+<?php
+
 $host = "localhost";
 $user = "root";
 $pass = "";
 $db   = "latihan1";
+
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+if (!$conn) {
+    die("Koneksi database gagal: " . mysqli_connect_error());
+}
 ```
 
-Sesuaikan username dan password apabila konfigurasi MySQL lokal berbeda.
+Dengan memisahkan koneksi database, setiap modul yang membutuhkan database dapat memanggil file koneksi yang sama.
 
-### Langkah 5 – Menjalankan Aplikasi
+Contoh pemanggilan:
+
+```php
+require_once __DIR__ . '/../../config/koneksi.php';
+```
+
+Penggunaan `require_once` mencegah file koneksi dimuat berulang kali dalam satu proses eksekusi.
+
+---
+
+### 8.2 Modularisasi Header
+
+Header dipisahkan ke file:
+
+```text
+views/header.php
+```
+
+Header berisi struktur awal HTML, pengaturan halaman, pemanggilan CSS, dan bagian header aplikasi.
+
+Dengan menggunakan template header, setiap halaman memiliki tampilan awal yang konsisten.
+
+---
+
+### 8.3 Modularisasi Footer
+
+Footer dipisahkan ke file:
+
+```text
+views/footer.php
+```
+
+Footer berisi bagian akhir halaman dan penutup struktur HTML.
+
+Dengan demikian, footer tidak perlu ditulis ulang pada setiap modul.
+
+---
+
+### 8.4 Modularisasi Halaman
+
+Halaman aplikasi dibagi menjadi beberapa file berdasarkan fungsi.
+
+Contoh:
+
+```text
+modules/user/list.php
+```
+
+Digunakan untuk menampilkan data barang.
+
+```text
+modules/user/add.php
+```
+
+Digunakan untuk menambahkan data barang.
+
+```text
+modules/user/edit.php
+```
+
+Digunakan untuk mengubah data barang.
+
+```text
+modules/user/delete.php
+```
+
+Digunakan untuk menghapus data barang.
+
+---
+
+## 9. IMPLEMENTASI ROUTING
+
+Routing adalah mekanisme untuk menentukan halaman yang akan ditampilkan berdasarkan alamat URL atau parameter tertentu.
+
+Pada project ini, routing dilakukan melalui file:
+
+```text
+index.php
+```
+
+Parameter URL yang digunakan adalah:
+
+```text
+page
+```
+
+Contoh:
+
+```text
+http://localhost/Lab9Web_CRUD/index.php?page=user/list
+```
+
+Parameter tersebut digunakan untuk menentukan modul yang akan dipanggil.
+
+### Daftar Route
+
+| Route | File |
+|---|---|
+| dashboard | views/dashboard.php |
+| user/list | modules/user/list.php |
+| user/add | modules/user/add.php |
+| user/edit | modules/user/edit.php |
+| user/delete | modules/user/delete.php |
+
+### Konsep Whitelist Routing
+
+Router menggunakan daftar route yang telah ditentukan sebelumnya.
+
+Contoh:
+
+```php
+$routes = [
+    'dashboard'   => __DIR__ . '/views/dashboard.php',
+    'user/list'   => __DIR__ . '/modules/user/list.php',
+    'user/add'    => __DIR__ . '/modules/user/add.php',
+    'user/edit'   => __DIR__ . '/modules/user/edit.php',
+    'user/delete' => __DIR__ . '/modules/user/delete.php'
+];
+```
+
+Dengan whitelist, hanya halaman yang telah terdaftar yang dapat diakses melalui router.
+
+Hal ini membantu mencegah pengguna mengakses file lain secara sembarangan melalui parameter URL.
+
+### Validasi Route
+
+Router melakukan pemeriksaan terhadap nilai parameter `page`.
+
+Jika route tidak terdaftar, aplikasi akan menampilkan halaman 404.
+
+Contoh URL tidak valid:
+
+```text
+http://localhost/Lab9Web_CRUD/index.php?page=halaman-ngaco
+```
+
+Hasilnya:
+
+```text
+404 - Halaman Tidak Ditemukan
+```
+
+---
+
+## 10. IMPLEMENTASI CRUD
+
+Project ini mempertahankan fitur CRUD dari praktikum sebelumnya dengan struktur modular.
+
+### 10.1 CREATE – Menambahkan Data
+
+Fitur Create digunakan untuk menambahkan data barang baru ke database.
+
+File:
+
+```text
+modules/user/add.php
+```
+
+Data yang dimasukkan:
+
+- Nama barang
+- Kategori
+- Harga jual
+- Harga beli
+- Stok
+- Gambar barang
+
+Data dikirim menggunakan metode POST dan diproses menggunakan query INSERT.
+
+---
+
+### 10.2 READ – Menampilkan Data
+
+Fitur Read digunakan untuk mengambil dan menampilkan seluruh data barang dari database.
+
+File:
+
+```text
+modules/user/list.php
+```
+
+Data ditampilkan dalam bentuk tabel yang terdiri dari:
+
+- Gambar
+- Nama barang
+- Kategori
+- Harga jual
+- Harga beli
+- Stok
+- Aksi
+
+---
+
+### 10.3 UPDATE – Mengubah Data
+
+Fitur Update digunakan untuk memperbarui informasi barang yang telah tersimpan.
+
+File:
+
+```text
+modules/user/edit.php
+```
+
+Sistem mengambil data berdasarkan ID barang, kemudian menampilkan formulir yang berisi data sebelumnya.
+
+Setelah pengguna mengubah data dan menekan tombol simpan, sistem akan menjalankan query UPDATE.
+
+---
+
+### 10.4 DELETE – Menghapus Data
+
+Fitur Delete digunakan untuk menghapus barang dari database.
+
+File:
+
+```text
+modules/user/delete.php
+```
+
+Penghapusan dilakukan berdasarkan ID barang.
+
+Sebelum penghapusan dilakukan, aplikasi menampilkan konfirmasi kepada pengguna melalui JavaScript `confirm()`.
+
+---
+
+## 11. KEAMANAN APLIKASI
+
+Beberapa penerapan keamanan yang digunakan dalam project:
+
+### 11.1 Prepared Statement
+
+Prepared statement digunakan untuk memisahkan query SQL dengan data yang dimasukkan pengguna.
+
+Teknik ini membantu mengurangi risiko SQL Injection.
+
+### 11.2 htmlspecialchars()
+
+Fungsi `htmlspecialchars()` digunakan untuk mengubah karakter khusus HTML agar tidak langsung ditafsirkan sebagai kode HTML.
+
+Contoh:
+
+```php
+<?= htmlspecialchars($row['nama']); ?>
+```
+
+### 11.3 Validasi Route
+
+Router memeriksa apakah route yang diminta pengguna telah terdaftar.
+
+Route yang tidak valid akan diarahkan ke halaman 404.
+
+### 11.4 Validasi Input
+
+Form menggunakan atribut seperti:
+
+```html
+required
+```
+
+dan:
+
+```html
+type="number"
+```
+
+untuk membantu membatasi input pengguna.
+
+### 11.5 Konfirmasi Penghapusan
+
+Sebelum data dihapus, aplikasi menampilkan pesan konfirmasi agar pengguna tidak menghapus data secara tidak sengaja.
+
+---
+
+## 12. CARA MENJALANKAN PROJECT
+
+### Persyaratan
+
+- XAMPP
+- PHP
+- MySQL
+- Browser
+- Visual Studio Code
+
+### Langkah 1 – Menyiapkan Folder Project
+
+Pastikan project berada pada direktori:
+
+```text
+C:\xampp\htdocs\Lab9Web_CRUD
+```
+
+### Langkah 2 – Menjalankan XAMPP
+
+Buka XAMPP Control Panel.
+
+Jalankan:
+
+- Apache
+- MySQL
+
+### Langkah 3 – Memastikan Database
+
+Buka phpMyAdmin melalui:
+
+```text
+http://localhost/phpmyadmin/
+```
+
+Pastikan database:
+
+```text
+latihan1
+```
+
+dan tabel:
+
+```text
+data_barang
+```
+
+telah tersedia.
+
+### Langkah 4 – Menjalankan Aplikasi
 
 Buka browser dan akses:
 
 ```text
-http://localhost/lab8_php_database/
+http://localhost/Lab9Web_CRUD/
 ```
 
-Aplikasi siap digunakan.
+Aplikasi akan menampilkan halaman pengelolaan data barang.
 
 ---
 
-## 11. PENGUJIAN SISTEM
+## 13. PENGUJIAN APLIKASI
 
-Pengujian dilakukan untuk memastikan setiap fitur dapat berjalan sesuai fungsinya.
+Pengujian dilakukan untuk memastikan aplikasi berjalan sesuai fungsi.
 
-| No. | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
-|---|---|---|---|
-| 1 | Koneksi | Membuka koneksi.php | Koneksi database berhasil |
-| 2 | Create | Menambahkan barang baru | Data tersimpan di database |
-| 3 | Read | Membuka halaman utama | Data barang tampil |
-| 4 | Update | Mengubah informasi barang | Data berhasil diperbarui |
-| 5 | Delete | Menghapus barang | Data berhasil dihapus |
-| 6 | Konfirmasi Delete | Memilih Cancel | Data tidak jadi dihapus |
-| 7 | Konfirmasi Delete | Memilih OK | Data dihapus dari database |
-| 8 | Gambar | Menampilkan gambar produk | Gambar tampil sesuai data |
-
----
-
-## 12. DOKUMENTASI HASIL PRAKTIKUM
-
-Seluruh dokumentasi pelaksanaan praktikum disimpan dalam folder `screenshots/`.
-
-Dokumentasi mencakup:
-- Pembuatan database dan tabel.
-- Pengujian koneksi database.
-- Tampilan daftar data barang.
-- Formulir penambahan barang.
-- Formulir perubahan barang.
-- Konfirmasi penghapusan data.
-- Hasil setelah penghapusan data.
-- Tampilan akhir aplikasi.
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Membuka aplikasi melalui localhost | Berhasil |
+| 2 | Menampilkan data barang | Berhasil |
+| 3 | Membuka halaman tambah barang | Berhasil |
+| 4 | Menambahkan barang baru | Berhasil |
+| 5 | Mengunggah gambar barang | Berhasil |
+| 6 | Membuka halaman edit barang | Berhasil |
+| 7 | Mengubah nama barang | Berhasil |
+| 8 | Mengubah harga barang | Berhasil |
+| 9 | Mengubah stok barang | Berhasil |
+| 10 | Menghapus data barang | Berhasil |
+| 11 | Mengakses route tidak valid | Berhasil menampilkan 404 |
 
 ---
 
-## 13. KESIMPULAN
+## 14. KENDALA DAN SOLUSI
 
-Berdasarkan pelaksanaan Praktikum 8, dapat disimpulkan bahwa integrasi PHP dengan database MySQL memungkinkan sebuah aplikasi web melakukan pengelolaan data secara terstruktur dan dinamis.
+### 14.1 File Tidak Ditemukan
 
-Melalui pengembangan aplikasi pengelolaan data barang ini, konsep CRUD dapat diterapkan secara langsung untuk menambahkan, menampilkan, memperbarui, dan menghapus informasi yang tersimpan di dalam database.
+**Kendala:**
 
-Selain itu, praktikum ini memberikan pemahaman mengenai penggunaan query SQL, koneksi database menggunakan MySQLi, prepared statement, pengelolaan gambar, serta pembuatan antarmuka aplikasi menggunakan HTML dan CSS.
+PHP menampilkan error `Failed opening required`.
 
-Dengan demikian, praktikum ini menjadi dasar pemahaman dalam membangun aplikasi web yang terhubung dengan basis data.
+**Penyebab:**
+
+Path file yang dipanggil tidak sesuai dengan struktur direktori.
+
+**Solusi:**
+
+Memeriksa lokasi file dan menggunakan `__DIR__` untuk membentuk path yang lebih konsisten.
 
 ---
 
-**Repository:** Lab8Web  
-**Project:** PHP dan Database MySQL  
+### 14.2 Route Tidak Ditemukan
+
+**Kendala:**
+
+Halaman menampilkan 404.
+
+**Penyebab:**
+
+Parameter `page` tidak sesuai dengan route yang terdaftar.
+
+**Solusi:**
+
+Memastikan nama route sesuai dengan daftar route pada `index.php`.
+
+---
+
+### 14.3 File CRUD Tidak Berada pada Folder yang Tepat
+
+**Kendala:**
+
+File edit atau delete tidak dapat dipanggil oleh router.
+
+**Penyebab:**
+
+File masih berada di folder yang tidak sesuai.
+
+**Solusi:**
+
+Memindahkan file CRUD ke:
+
+```text
+modules/user/
+```
+
+dan menyesuaikan path pada router.
+
+---
+
+### 14.4 Konten Tidak Tampil
+
+**Kendala:**
+
+Halaman hanya menampilkan header atau footer.
+
+**Penyebab:**
+
+File modul tidak dipanggil dengan benar oleh router.
+
+**Solusi:**
+
+Memeriksa daftar route dan variabel `$contentFile` pada `index.php`.
+
+---
+
+## 15. DOKUMENTASI SCREENSHOT
+
+Dokumentasi hasil praktikum disimpan pada folder:
+
+```text
+screenshots/
+```
+
+Screenshot digunakan sebagai bukti bahwa aplikasi telah berhasil dikembangkan dan diuji.
+
+Dokumentasi yang disertakan meliputi:
+
+1. Struktur folder project.
+2. File router `index.php`.
+3. Header dan footer.
+4. Halaman daftar barang.
+5. Form tambah barang.
+6. Form edit barang.
+7. Pengujian tambah data.
+8. Pengujian edit data.
+9. Pengujian delete data.
+10. Hasil halaman 404.
+11. Tampilan akhir aplikasi.
+
+---
+
+## 16. JAWABAN PERTANYAAN PEMAHAMAN
+
+### 1. Jelaskan pengertian modularisasi program dan minimal tiga manfaatnya.
+
+Modularisasi program adalah teknik membagi program menjadi bagian-bagian yang lebih kecil berdasarkan fungsi atau tanggung jawab tertentu.
+
+Manfaat modularisasi:
+
+1. **Mempermudah pemeliharaan program**, karena setiap bagian memiliki tugas yang jelas.
+2. **Mengurangi pengulangan kode**, karena bagian yang sama dapat digunakan kembali.
+3. **Mempermudah pengembangan aplikasi**, karena fitur dapat ditambahkan atau diperbaiki tanpa mengubah seluruh program.
+4. **Meningkatkan keterbacaan kode**, karena program menjadi lebih terstruktur.
+5. **Mempermudah kerja sama pengembangan**, karena pekerjaan dapat dibagi berdasarkan modul.
+
+---
+
+### 2. Apa perbedaan include dan require ketika file yang dipanggil tidak ditemukan?
+
+`include` akan menghasilkan warning apabila file tidak ditemukan, tetapi proses program masih dapat dilanjutkan.
+
+Sedangkan `require` akan menghasilkan fatal error apabila file tidak ditemukan sehingga proses program akan berhenti.
+
+Dengan demikian, `require` lebih cocok digunakan untuk file yang wajib tersedia agar aplikasi dapat berjalan, seperti konfigurasi database.
+
+---
+
+### 3. Mengapa require_once sesuai digunakan untuk memuat konfigurasi database?
+
+`require_once` digunakan agar file konfigurasi database hanya dimuat satu kali dalam proses eksekusi.
+
+Hal ini mencegah pemanggilan file konfigurasi berulang yang dapat menyebabkan deklarasi variabel atau koneksi menjadi berulang.
+
+Selain itu, jika file konfigurasi database tidak ditemukan, `require_once` akan menghentikan proses aplikasi sehingga kesalahan konfigurasi dapat diketahui.
+
+---
+
+### 4. Jelaskan perbedaan parameter, argumen, dan nilai return pada function.
+
+**Parameter** adalah variabel yang ditentukan pada saat function dibuat dan berfungsi menerima nilai masukan.
+
+**Argumen** adalah nilai yang diberikan ketika function dipanggil.
+
+**Return** adalah nilai yang dikembalikan oleh function kepada bagian program yang memanggilnya.
+
+Contoh:
+
+```php
+function tambah($a, $b) {
+    return $a + $b;
+}
+
+$hasil = tambah(5, 3);
+```
+
+Penjelasan:
+
+- `$a` dan `$b` merupakan parameter.
+- `5` dan `3` merupakan argumen.
+- `8` merupakan nilai return.
+- `$hasil` menyimpan nilai yang dikembalikan oleh function.
+
+---
+
+### 5. Mengapa header dan footer sebaiknya dipisahkan dari konten halaman?
+
+Header dan footer sebaiknya dipisahkan agar dapat digunakan secara bersama oleh berbagai halaman aplikasi.
+
+Manfaatnya:
+
+1. Mengurangi pengulangan kode HTML.
+2. Menjaga konsistensi tampilan setiap halaman.
+3. Mempermudah perubahan desain.
+4. Mempermudah pemeliharaan aplikasi.
+5. Membuat kode halaman lebih sederhana karena hanya berisi konten utama.
+
+Jika desain header berubah, pengembang cukup mengubah satu file tanpa harus memperbaiki seluruh halaman.
+
+---
+
+### 6. Apa fungsi index.php pada pola routing yang dipraktikkan?
+
+`index.php` berfungsi sebagai router utama aplikasi.
+
+Router menerima parameter URL, menentukan route yang diminta pengguna, memeriksa route tersebut, kemudian memanggil file yang sesuai.
+
+Pada project ini, parameter yang digunakan adalah `page`.
+
+Contoh:
+
+```text
+index.php?page=user/list
+```
+
+Router akan memanggil file:
+
+```text
+modules/user/list.php
+```
+
+Dengan demikian, `index.php` menjadi pusat navigasi halaman aplikasi.
+
+---
+
+### 7. Mengapa router sebaiknya menggunakan whitelist rute?
+
+Whitelist digunakan untuk menentukan daftar halaman yang boleh diakses melalui router.
+
+Dengan whitelist, router hanya akan memanggil file yang telah terdaftar secara eksplisit.
+
+Manfaatnya:
+
+1. Mencegah akses ke file yang tidak seharusnya.
+2. Mengurangi risiko path traversal.
+3. Menghindari pemanggilan file sembarangan.
+4. Membuat routing lebih aman.
+5. Mempermudah pengelolaan daftar halaman aplikasi.
+
+---
+
+### 8. Apa risiko jika input page langsung digabungkan menjadi path file yang di-require?
+
+Jika input `page` langsung digunakan untuk membentuk path file tanpa validasi, pengguna dapat mencoba mengakses file lain di luar direktori aplikasi yang seharusnya.
+
+Hal tersebut dapat menyebabkan risiko path traversal atau pemanggilan file yang tidak diizinkan.
+
+Contoh pendekatan yang berisiko:
+
+```php
+require $_GET['page'] . '.php';
+```
+
+Input pengguna tidak boleh langsung digunakan sebagai path file.
+
+Solusi yang lebih aman adalah menggunakan whitelist route sehingga setiap route memiliki file tujuan yang telah ditentukan.
+
+---
+
+### 9. Apa fungsi aturan RewriteCond dan RewriteRule pada .htaccess?
+
+`RewriteCond` digunakan untuk memberikan kondisi sebelum aturan rewrite dijalankan.
+
+`RewriteRule` digunakan untuk mengubah atau mengarahkan URL berdasarkan pola tertentu.
+
+Keduanya biasanya digunakan bersama untuk membuat URL yang lebih sederhana, mengarahkan request, atau menerapkan URL rewriting.
+
+Contohnya, URL yang panjang:
+
+```text
+index.php?page=user/list
+```
+
+dapat diubah menjadi URL yang lebih sederhana seperti:
+
+```text
+user/list
+```
+
+Namun, penerapan URL rewrite memerlukan konfigurasi Apache, termasuk module `mod_rewrite` dan pengaturan `AllowOverride` apabila diperlukan.
+
+Pada project ini, routing masih menggunakan parameter URL `page`.
+
+---
+
+### 10. Sebutkan bagian aplikasi CRUD yang paling tepat dipindahkan ke config, views, helpers, dan modules.
+
+Pembagian bagian aplikasi CRUD yang tepat adalah:
+
+| Folder | Bagian Aplikasi | Fungsi |
+|---|---|---|
+| config | Koneksi database | Menyimpan konfigurasi koneksi database |
+| views | Header, footer, dashboard, halaman 404 | Menyimpan tampilan umum aplikasi |
+| helpers | Function umum, validasi, format data | Menyimpan fungsi yang dapat digunakan kembali |
+| modules | List, add, edit, delete | Menyimpan fitur utama CRUD |
+
+Contoh pada project:
+
+**config**
+
+```text
+config/koneksi.php
+```
+
+**views**
+
+```text
+views/header.php
+views/footer.php
+views/dashboard.php
+views/404.php
+```
+
+**helpers**
+
+```text
+helpers/
+```
+
+Digunakan untuk menyimpan fungsi bantuan aplikasi.
+
+**modules**
+
+```text
+modules/user/list.php
+modules/user/add.php
+modules/user/edit.php
+modules/user/delete.php
+```
+
+Dengan pembagian tersebut, aplikasi menjadi lebih terorganisir dan setiap bagian memiliki tanggung jawab yang jelas.
+
+---
+
+## 17. KESIMPULAN
+
+Berdasarkan pelaksanaan Praktikum 9 tentang PHP Modular, dapat disimpulkan bahwa modularisasi merupakan teknik penting dalam pengembangan aplikasi web.
+
+Dengan memisahkan konfigurasi database, template tampilan, modul CRUD, dan routing, aplikasi menjadi lebih terstruktur, mudah dipahami, serta lebih mudah dikembangkan.
+
+Pada project ini, modularisasi diterapkan pada aplikasi pengelolaan data barang yang sebelumnya telah dibuat menggunakan PHP dan MySQL.
+
+Fitur CRUD tetap dapat berjalan melalui struktur modular. Routing menggunakan parameter URL `page`, daftar route menggunakan whitelist, dan halaman 404 digunakan untuk menangani route yang tidak ditemukan.
+
+Praktikum ini memberikan pemahaman mengenai penggunaan file PHP bersama, struktur direktori modular, routing, keamanan dasar, serta pentingnya pengelolaan kode program secara terorganisir.
+
+---
+
+**Project:** Lab9Web_CRUD  
+**Praktikum:** Praktikum 9 – PHP Modular  
 **Developer:** Marisa Puspita Sari
+**NIM:** 312510011
